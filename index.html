@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Periódica Interactiva</title>
+
+    <!-- Meta Etiquetas Especiales (SEO y Redes Sociales) -->
+    <meta name="description"
+        content="Explora la química con estilo. Una tabla periódica moderna, interactiva y responsiva con todos los elementos químicos. Creada para estudiantes de Costa Rica.">
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tabla Periódica Interactiva Moderna">
+    <meta property="og:description"
+        content="Explora las categorías, masas y electrones de todos los elementos químicos mediante una interfaz premium y rapida.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1603126857599-f6e1570d16be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:site_name" content="Tabla Periódica">
+    <!-- Modern Google Font for premium feel -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="contenedor-app">
+        <!-- Botón del Tema -->
+        <button id="boton-tema" class="boton-tema panel-cristal" aria-label="Cambiar tema">
+            <svg id="icono-tema" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Por defecto icono de sol para ir a modo claro -->
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+
+        <header class="cabecera-app">
+            <h1>Tabla Periódica <span>Interactiva</span></h1>
+            <p>Explora la química con estilo</p>
+        </header>
+
+        <main class="envoltura-tabla-periodica">
+            <!-- CSS Grid Container for the elements -->
+            <div id="tabla-periodica" class="tabla-periodica">
+                <!-- Overlay that appears in the top-middle empty space of the periodic table -->
+                <div id="panel-detalles-elemento" class="panel-detalles panel-cristal oculto">
+                    <div class="cabecera-panel">
+                        <span id="detalle-numero" class="detalle-numero">1</span>
+                        <span id="detalle-masa" class="detalle-masa">1.008</span>
+                    </div>
+                    <div class="cuerpo-panel">
+                        <h2 id="detalle-simbolo" class="detalle-simbolo">H</h2>
+                        <h3 id="detalle-nombre" class="detalle-nombre">Hidrógeno</h3>
+
+                        <!-- Botón de Audio TTS -->
+                        <button id="boton-leer-audio" class="boton-audio" aria-label="Escuchar audiodescripción"
+                            title="Leer en voz alta">
+                            <!-- Ícono de Audífono / Play -->
+                            <svg class="icono-voz" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                            <!-- Ícono de Parar (Mutear) -->
+                            <svg class="icono-silencio" style="display: none;" xmlns="http://www.w3.org/2000/svg"
+                                width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <line x1="23" y1="1" x2="1" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="info-panel">
+                        <p class="detalle-categoria" id="detalle-categoria">no metal diatómico</p>
+                        <p class="detalle-configuracion" id="detalle-configuracion">1s1</p>
+                    </div>
+                    <div class="descripcion-panel">
+                        <p id="detalle-resumen">Hydrogen is the chemical element with the symbol H and atomic number 1.
+                            With a standard atomic weight of 1.008, hydrogen is the lightest element in the periodic
+                            table.</p>
+                    </div>
+                    <div class="estadisticas-panel">
+                        <div class="estadistica"><label>Punto de Fusión:</label> <span id="detalle-fusion">-</span> K
+                        </div>
+                        <div class="estadistica"><label>Punto de Ebullición:</label> <span
+                                id="detalle-ebullicion">-</span> K</div>
+                        <div class="estadistica"><label>Descubierto por:</label> <span id="detalle-descubridor">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elements will be injected here by main.js -->
+            </div>
+
+            <!-- Leyenda opcional para categorías -->
+            <div class="contenedor-leyenda panel-cristal">
+                <ul id="leyenda-categoria" class="leyenda-categoria">
+                    <!-- Legend will be injected dynamically -->
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Yerlin Sancho Acuña</p>
+        </footer>
+    </div>
+    <script src="elements_data.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

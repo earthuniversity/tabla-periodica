@@ -1,0 +1,697 @@
+:root {
+    /* Paleta de Colores */
+    --fondo-oscuro: #0f172a;
+    --fondo-mas-oscuro: #020617;
+    --texto-principal: #f8fafc;
+    --texto-atenuado: #94a3b8;
+
+    /* Colores por Categoría (en español normalizado) */
+    --color-metal-alcalino: #ef4444;
+    /* Rojo */
+    --color-metal-alcalinotérreo: #f97316;
+    /* Naranja */
+    --color-metal-de-transición: #facc15;
+    /* Amarillo */
+    --color-metal-post-transición: #4ade80;
+    /* Verde */
+    --color-metaloide: #14b8a6;
+    /* Cerceta */
+    --color-no-metal-poliatómico: #3b82f6;
+    /* Azul */
+    --color-no-metal-diatómico: #6366f1;
+    /* Índigo */
+    --color-gas-noble: #a855f7;
+    /* Púrpura */
+    --color-lantánido: #ec4899;
+    /* Rosa */
+    --color-actínido: #f43f5e;
+    /* Rosa Oscuro */
+    --color-desconocido: #64748b;
+    /* Gris */
+
+    /* Variables para Glassmorphism */
+    --cristal-fondo: rgba(255, 255, 255, 0.05);
+    --cristal-borde: rgba(255, 255, 255, 0.1);
+    --cristal-sombra: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    /* Backgrounds Base */
+    --elemento-bg: rgba(30, 41, 59, 0.7);
+    --panel-bg: rgba(15, 23, 42, 0.9);
+}
+
+/* TEMA CLARO */
+body.tema-claro {
+    --fondo-oscuro: #f1f5f9;
+    --fondo-mas-oscuro: #e2e8f0;
+    --texto-principal: #0f172a;
+    --texto-atenuado: #475569;
+    
+    --cristal-fondo: rgba(255, 255, 255, 0.5);
+    --cristal-borde: rgba(255, 255, 255, 0.6);
+    --cristal-sombra: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    
+    --elemento-bg: rgba(255, 255, 255, 0.85);
+    --panel-bg: rgba(248, 250, 252, 0.95);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top right, var(--fondo-oscuro), var(--fondo-mas-oscuro));
+    color: var(--texto-principal);
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+.contenedor-app {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.cabecera-app {
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.cabecera-app h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.cabecera-app p {
+    color: var(--texto-atenuado);
+    font-size: 1.2rem;
+}
+
+/* Botón de Tema */
+.boton-tema {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--texto-principal);
+    border: 1px solid var(--cristal-borde);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.boton-tema:hover,
+.boton-tema:focus-visible {
+    transform: scale(1.1);
+    background: var(--cristal-fondo);
+    outline: none;
+}
+
+.boton-tema:focus-visible {
+    border: 2px solid #38bdf8; /* Azul claro muy notorio */
+}
+
+.boton-tema svg {
+    transition: transform 0.5s ease;
+}
+
+/* Animación sol/luna (giro) */
+.boton-tema.girar svg {
+    transform: rotate(360deg);
+}
+
+/* Glassmorphism */
+.panel-cristal {
+    background: var(--cristal-fondo);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--cristal-borde);
+    border-radius: 16px;
+    box-shadow: var(--cristal-sombra);
+}
+
+.envoltura-tabla-periodica {
+    position: relative;
+    width: 100%;
+}
+
+.tabla-periodica {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(40px, 1fr));
+    grid-template-rows: repeat(10, minmax(45px, 1fr));
+    gap: 6px;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Element Cell */
+.elemento {
+    position: relative;
+    background: var(--elemento-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.elemento::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    /* Tinte automático según color heredado del borde/hover */
+    filter: brightness(1.2);
+    opacity: 0.15;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.elemento:hover,
+.elemento:focus-visible {
+    transform: scale(1.15) translateY(-5px);
+    z-index: 50;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.elemento:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.elemento:hover::before {
+    opacity: 0.4;
+}
+
+/* Tamaños de topografía por elemento */
+.elem-numero {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    align-self: flex-start;
+}
+
+.elem-simbolo {
+    font-size: 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    text-align: center;
+    margin: 2px 0;
+}
+
+.elem-nombre {
+    font-size: 0.5rem;
+    text-align: center;
+    color: var(--texto-atenuado);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Lógica de categorías en Español */
+.metal-alcalino {
+    border-top: 3px solid var(--color-metal-alcalino);
+}
+
+.metal-alcalinotérreo {
+    border-top: 3px solid var(--color-metal-alcalinotérreo);
+}
+
+.metal-de-transición {
+    border-top: 3px solid var(--color-metal-de-transición);
+}
+
+.metal-post-transición {
+    border-top: 3px solid var(--color-metal-post-transición);
+}
+
+.metaloide {
+    border-top: 3px solid var(--color-metaloide);
+}
+
+.no-metal-poliatómico {
+    border-top: 3px solid var(--color-no-metal-poliatómico);
+}
+
+.no-metal-diatómico {
+    border-top: 3px solid var(--color-no-metal-diatómico);
+}
+
+.gas-noble {
+    border-top: 3px solid var(--color-gas-noble);
+}
+
+.lantánido {
+    border-top: 3px solid var(--color-lantánido);
+}
+
+.actínido {
+    border-top: 3px solid var(--color-actínido);
+}
+
+.desconocido {
+    border-top: 3px solid var(--color-desconocido);
+}
+
+/* Color overrides on hover */
+.metal-alcalino:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.metal-alcalinotérreo:hover {
+    background: rgba(249, 115, 22, 0.2);
+}
+
+.metal-de-transición:hover {
+    background: rgba(250, 204, 21, 0.2);
+}
+
+.metal-post-transición:hover {
+    background: rgba(74, 222, 128, 0.2);
+}
+
+.metaloide:hover {
+    background: rgba(20, 184, 166, 0.2);
+}
+
+.no-metal-poliatómico:hover {
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.no-metal-diatómico:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.gas-noble:hover {
+    background: rgba(168, 85, 247, 0.2);
+}
+
+.lantánido:hover {
+    background: rgba(236, 72, 153, 0.2);
+}
+
+.actínido:hover {
+    background: rgba(244, 63, 94, 0.2);
+}
+
+/* Atenuación de tabla cuando hay algo enfocado */
+.tabla-periodica:has(.elemento:hover) .elemento:not(:hover) {
+    opacity: 0.3;
+    filter: grayscale(80%);
+}
+
+/* Panel de Detalles integrado en CSS Grid */
+.panel-detalles {
+    grid-column: 3 / 13;
+    grid-row: 1 / 4;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    box-shadow: 0 10px 30px var(--shadow-color, rgba(0, 0, 0, 0.37));
+}
+
+.panel-detalles.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cabecera-panel {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cuerpo-panel {
+    display: flex;
+    align-items: center; /* Alineado vertical ideal para el botón de audio */
+    gap: 1rem;
+    margin: 5px 0;
+}
+
+.detalle-simbolo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.detalle-nombre {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--texto-principal);
+}
+
+/* --- Reproductor de Audio (TTS) --- */
+.boton-audio {
+    margin-left: auto; /* Tira el botón hacia la derecha del contenedor */
+    background: var(--cristal-fondo);
+    border: 1px solid var(--cristal-borde);
+    color: var(--texto-principal);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-audio:hover, 
+.boton-audio:focus-visible {
+    transform: scale(1.1);
+    background: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+    outline: none;
+}
+
+.boton-audio.leyendo {
+    background: rgba(56, 189, 248, 0.3);
+    border-color: #38bdf8;
+    animation: pulsoAudio 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulsoAudio {
+    from {
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        transform: scale(1.05);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        transform: scale(1.12);
+    }
+}
+
+.info-panel {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.detalle-categoria {
+    text-transform: capitalize;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.detalle-configuracion {
+    color: var(--texto-atenuado);
+    font-family: monospace;
+}
+
+.descripcion-panel p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--texto-atenuado);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Límite de 2 líneas max según la altura */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.estadisticas-panel {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: auto;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+}
+
+.estadisticas-panel .estadistica label {
+    color: var(--texto-atenuado);
+}
+
+.estadisticas-panel .estadistica span {
+    font-weight: 600;
+    color: var(--texto-principal); /* Adaptable light mode */
+}
+
+
+/* Leyenda */
+.contenedor-leyenda {
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.leyenda-categoria {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.item-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--texto-atenuado);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.item-leyenda:hover {
+    color: var(--texto-principal);
+}
+
+.color-leyenda {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+footer {
+    text-align: center;
+    color: var(--texto-atenuado);
+    font-size: 0.9rem;
+    padding-bottom: 2rem;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Responsividad y Adaptación a Móviles
+   ========================================= */
+
+/* Pantallas Medianas (Tabletas, Portátiles pequeños) */
+@media (max-width: 1200px) {
+    .contenedor-app {
+        max-width: 100%;
+    }
+
+    .tabla-periodica {
+        grid-template-columns: repeat(18, minmax(35px, 1fr));
+        gap: 4px;
+    }
+
+    .elemento {
+        padding: 3px;
+    }
+
+    .elem-simbolo {
+        font-size: 1rem;
+    }
+
+    .elem-numero {
+        font-size: 0.55rem;
+    }
+
+    .elem-nombre {
+        font-size: 0.45rem;
+    }
+
+    .panel-detalles {
+        padding: 1rem;
+    }
+
+    .detalle-simbolo {
+        font-size: 3rem;
+    }
+
+    .detalle-nombre {
+        font-size: 1.5rem;
+    }
+}
+
+/* Pantallas Pequeñas y Móviles */
+@media (max-width: 850px) {
+    body {
+        padding: 1rem;
+        background: radial-gradient(circle at top, var(--fondo-oscuro), var(--fondo-mas-oscuro));
+    }
+    
+    .boton-tema {
+        top: 1rem;
+        right: 1rem;
+        width: 42px;
+        height: 42px;
+    }
+
+    .cabecera-app h1 {
+        font-size: 2.2rem;
+    }
+
+    .cabecera-app p {
+        font-size: 1rem;
+    }
+
+    .envoltura-tabla-periodica {
+        overflow-x: visible;
+        padding-bottom: 2rem;
+    }
+
+    /* Transformar tabla a listado fluido numérico */
+    .tabla-periodica {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+        grid-template-rows: auto;
+        min-width: 100%;
+        gap: 8px;
+        margin-bottom: 0;
+    }
+
+    /* Sobrescribir grid para que fluyan según DOM (número atómico) */
+    .elemento {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        height: 80px;
+    }
+
+    /* El hover puede ser problemático en touch, suavizamos los saltos */
+    .elemento:hover {
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Rediseñar Panel de Detalles como una Tarjeta Flotante Inferior */
+    .panel-detalles {
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 450px;
+        height: auto;
+        max-height: 85vh;
+        overflow-y: auto;
+        border-radius: 28px;
+        background: var(--panel-bg);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 15px 40px var(--shadow-color, rgba(0, 0, 0, 0.6));
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), opacity 0.4s ease, border-top-color 0.3s;
+        padding: 1.5rem;
+        z-index: 999;
+    }
+
+    /* Animación de la tarjeta flotante */
+    .panel-detalles.oculto {
+        opacity: 0;
+        transform: translate(-50%, 20px) scale(0.95);
+        pointer-events: none;
+    }
+
+    .panel-detalles:not(.oculto) {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Eliminar el handle de arrastre ya no es necesario */
+    .panel-detalles::before {
+        display: none;
+    }
+
+    .cabecera-panel {
+        margin-top: 5px;
+    }
+
+    .cuerpo-panel {
+        gap: 1rem;
+        margin-top: 10px;
+    }
+
+    .info-panel {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .detalle-categoria {
+        font-size: 0.8rem;
+    }
+
+    .estadisticas-panel {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-top: 12px;
+        margin-top: 12px;
+    }
+
+    .descripcion-panel p {
+        -webkit-line-clamp: unset;
+        /* Permitir texto largo si se hace scroll */
+    }
+
+    /* Ajuste de Leyenda */
+    .contenedor-leyenda {
+        padding: 1rem 0;
+    }
+
+    .leyenda-categoria {
+        gap: 0.8rem;
+    }
+
+    .item-leyenda {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+    }
+}
